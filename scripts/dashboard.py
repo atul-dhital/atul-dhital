@@ -95,4 +95,7 @@ def draw(days,repos):
     save('badges',420,264,'GitHub achievements verified December 2026',b)
 
 if __name__=='__main__':
-    draw(calendar(),fetch_public_repos())
+    days=calendar()
+    print("Public calendar days:",len(days))
+    stats(days)
+    draw(days,fetch_public_repos())

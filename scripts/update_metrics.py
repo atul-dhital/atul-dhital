@@ -1,6 +1,7 @@
 """Render a public-only GitHub repository dashboard as an accessible SVG."""
 from __future__ import annotations
 import argparse
+import os
 from collections import Counter
 from datetime import date, timezone, datetime
 from html import escape
@@ -23,7 +24,9 @@ def fetch_public_repos() -> list[dict]:
             "User-Agent": "atul-dhital-public-profile-metrics",
             "X-GitHub-Api-Version": "2022-11-28",
         })
-        # Intentionally unauthenticated: private repositories cannot enter the data.
+        # Use the repository-scoped Actions token to avoid shared runner rate limits.
+        if token := os.getenv("GH_TOKEN"):
+            req.add_header("Authorization", "Bearer " + token)
         with urllib.request.urlopen(req, timeout=30) as response:
             batch = json.load(response)
         if not isinstance(batch, list):

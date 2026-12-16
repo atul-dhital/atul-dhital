@@ -6,12 +6,17 @@ I build business applications with **C#, .NET, React and TypeScript**. I’m int
 
 > Open to full-stack, .NET and frontend roles, including remote work. I also teach React and mobile development.
 
+### [Nepal Orders · .NET 10 and Next.js](./examples/nepal-saas)
+
+What happens when a cashier clicks **Save** six times? PostgreSQL accepts one order. A second shop can reuse the same request ID without seeing the first shop’s data. Try the English or नेपाली demo, inspect the [C# implementation](./examples/nepal-saas/api/OrderStore.cs), or [check the integration run](https://github.com/atul-dhital/atul-dhital/actions/workflows/orders.yml).
+
 <p align="center">
 <img width="49%" src="./assets/activity.svg" alt="GitHub contribution totals, active days, peak day and weekly activity" />
 <img width="49%" src="./assets/streaks.svg" alt="Current and longest contribution streaks in the last 365 days" />
 <img width="99%" src="./assets/skyline.svg" alt="Isometric graph of daily contributions over 26 weeks. Taller columns mean more activity." />
 <img width="49%" src="./assets/public-metrics.svg" alt="Public repositories, forks and language breakdown" />
 <a href="https://github.com/atul-dhital?tab=achievements"><img width="49%" src="./assets/badges.svg" alt="Pull Shark x2, Pair Extraordinaire, Quickdraw and YOLO" /></a>
+<img width="99%" src="./assets/rhythm.svg" alt="Animated twelve-week contribution trail, rolling 28-day comparison and weekday totals" />
 </p>
 
 ### Selected work
@@ -28,7 +33,7 @@ I build business applications with **C#, .NET, React and TypeScript**. I’m int
 <details>
 <summary>How the graphics work</summary>
 
-[GitHub Actions](https://github.com/atul-dhital/atul-dhital/actions/workflows/update-metrics.yml) refreshes the [graphics](./scripts/dashboard.py) twice daily using the public contribution calendar and repository metadata. The streak continues through yesterday if today is still empty. Heights use a logarithmic scale so quieter days remain visible. Language counts exclude forks and this profile. The four achievement illustrations reflect badges verified in December 2026.
+[GitHub Actions](https://github.com/atul-dhital/atul-dhital/actions/workflows/update-metrics.yml) refreshes the [graphics](./scripts/dashboard.py) twice daily using the public contribution calendar and repository metadata. The streak continues through yesterday if today is still empty. The animated trail visits each day in alternating vertical directions, oldest first. Heights use a logarithmic scale so quieter days remain visible. Language counts exclude forks and this profile. The four achievement illustrations reflect badges verified in December 2026.
 
 Inspired by [lowlighter](https://github.com/lowlighter).
 

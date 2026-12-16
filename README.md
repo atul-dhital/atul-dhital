@@ -6,7 +6,7 @@ I build business applications with **C#, .NET, React and TypeScript**. I’m int
 
 > Open to full-stack, .NET and frontend roles, including remote work. I also teach React and mobile development.
 
-### [Nepal Orders · .NET 10 and Next.js](./examples/nepal-saas)
+### [Nepal Orders · .NET 10 and Next.js](https://github.com/atul-dhital/atul-dhital/tree/main/examples/nepal-saas)
 
 What happens when a cashier clicks **Save** six times? PostgreSQL accepts one order. A second shop can reuse the same request ID without seeing the first shop’s data. Try the English or नेपाली demo, inspect the [C# implementation](./examples/nepal-saas/api/OrderStore.cs), or [check the integration run](https://github.com/atul-dhital/atul-dhital/actions/workflows/orders.yml).
 

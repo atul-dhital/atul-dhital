@@ -1,0 +1,27 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: ${DEMO_PASSWORD:?Set DEMO_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  api:
+    build: api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DATABASE: Host=db;Database=postgres;Username=postgres;Password=${DEMO_PASSWORD}
+      REDIS: redis:6379
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports: ["127.0.0.1:5080:8080"]
+  web:
+    build: web
+    depends_on: [api]
+    ports: ["127.0.0.1:3000:3000"]

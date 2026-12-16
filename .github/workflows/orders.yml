@@ -1,0 +1,25 @@
+name: Nepal orders integration
+on:
+  workflow_dispatch:
+  push:
+    paths: ['examples/nepal-saas/**', '.github/workflows/orders.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: examples/nepal-saas
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: echo "DEMO_PASSWORD=$(openssl rand -hex 24)" >> "$GITHUB_ENV"
+      - run: docker compose up -d --build
+      - run: python3 test.py
+      - if: failure()
+        run: docker compose logs --tail 35 api web
+      - if: always()
+        run: docker compose down -v

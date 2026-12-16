@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="296" viewBox="0 0 900 296" role="img" aria-labelledby="title desc">
+<title id="title">Public GitHub repository activity</title>
+<desc id="desc">24 public repositories, 18 non-fork repositories, 6 forks. Primary language distribution by repository count.</desc>
+<rect x="1" y="1" width="898" height="294" rx="18" fill="#0B1220" stroke="#354C66"/>
+<g font-family="ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif" fill="#E2E8F0">
+<text x="25" y="34" font-size="16" font-weight="700">Public repositories</text>
+<text x="875" y="34" text-anchor="end" font-size="12" fill="#9FB2C9">Snapshot · 2026-12-16</text>
+<rect x="24" y="51" width="347" height="221" rx="12" fill="#132034" stroke="#314964"/>
+<rect x="386" y="51" width="490" height="221" rx="12" fill="#132034" stroke="#314964"/>
+<text x="44" y="78" font-size="13" font-weight="600" fill="#A7BCD3">REPOSITORY FOOTPRINT</text>
+<text x="44" y="137" font-size="52" font-weight="700" fill="#5EEAD4">24</text>
+<text x="44" y="160" font-size="13" fill="#B8C9DA">Public repositories (owned)</text>
+<path d="M44 178h307" stroke="#314964"/>
+<text x="44" y="213" font-size="26" font-weight="700" fill="#F8FAFC">18</text>
+<text x="44" y="234" font-size="13" fill="#B8C9DA">Non-fork repos</text>
+<text x="221" y="213" font-size="26" font-weight="700" fill="#F8FAFC">6</text>
+<text x="221" y="234" font-size="13" fill="#B8C9DA">Forks</text>
+<text x="44" y="256" font-size="11" fill="#9FB2C9">Excludes the profile repository itself.</text>
+<text x="407" y="78" font-size="13" font-weight="600" fill="#A7BCD3">PRIMARY LANGUAGES · NON-FORK REPOSITORIES</text>
+<text x="407" y="109" font-size="12" fill="#E2E8F0">Python</text><rect x="555" y="99" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="99" width="112.5" height="10" rx="5" fill="#5EEAD4"/><text x="852" y="109" font-size="12" text-anchor="end" fill="#E2E8F0">3</text>
+<text x="407" y="135" font-size="12" fill="#E2E8F0">SCSS</text><rect x="555" y="125" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="125" width="112.5" height="10" rx="5" fill="#60A5FA"/><text x="852" y="135" font-size="12" text-anchor="end" fill="#E2E8F0">3</text>
+<text x="407" y="161" font-size="12" fill="#E2E8F0">Dart</text><rect x="555" y="151" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="151" width="75.0" height="10" rx="5" fill="#C4B5FD"/><text x="852" y="161" font-size="12" text-anchor="end" fill="#E2E8F0">2</text>
+<text x="407" y="187" font-size="12" fill="#E2E8F0">HTML</text><rect x="555" y="177" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="177" width="75.0" height="10" rx="5" fill="#FBBF24"/><text x="852" y="187" font-size="12" text-anchor="end" fill="#E2E8F0">2</text>
+<text x="407" y="213" font-size="12" fill="#E2E8F0">JavaScript</text><rect x="555" y="203" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="203" width="75.0" height="10" rx="5" fill="#F9A8D4"/><text x="852" y="213" font-size="12" text-anchor="end" fill="#E2E8F0">2</text>
+<text x="407" y="239" font-size="12" fill="#E2E8F0">Other</text><rect x="555" y="229" width="225" height="10" rx="5" fill="#243950"/><rect x="555" y="229" width="225.0" height="10" rx="5" fill="#94A3B8"/><text x="852" y="239" font-size="12" text-anchor="end" fill="#E2E8F0">6</text>
+<text x="407" y="256" font-size="11" fill="#9FB2C9">Counts repositories, not code volume or skill level.</text></g></svg>

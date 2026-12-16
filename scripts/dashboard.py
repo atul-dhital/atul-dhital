@@ -39,7 +39,7 @@ def path(d,c,extra=''):
     return f'<path d="{d}" fill="{c}" {extra}/>'
 def save(name,width,height,title,body):
     svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img"><title>{escape(title)}</title>
-<style>text{{font-family:Inter,Segoe UI,Arial,sans-serif}}@media(prefers-reduced-motion:no-preference){{.grow{{animation:rise 1.2s ease-out backwards}}@keyframes rise{{from{{transform:translateY(9px);opacity:.1}}}}.glow{{animation:light 4s ease-in-out infinite alternate}}@keyframes light{{to{{opacity:.38}}}}.trace{{stroke-dasharray:18 180;animation:move 12s linear infinite}}@keyframes move{{to{{stroke-dashoffset:-396}}}}}}</style>
+<style>.snake{{stroke-dasharray:52 840}}text{{font-family:Inter,Segoe UI,Arial,sans-serif}}@media(prefers-reduced-motion:no-preference){{.snake{{stroke-dasharray:52 840;animation:trail 14s linear infinite}}@keyframes trail{{from{{stroke-dashoffset:52}}to{{stroke-dashoffset:-840}}}}.grow{{animation:rise 1.2s ease-out backwards}}@keyframes rise{{from{{transform:translateY(9px);opacity:.1}}}}.glow{{animation:light 4s ease-in-out infinite alternate}}@keyframes light{{to{{opacity:.38}}}}.trace{{stroke-dasharray:18 180;animation:move 12s linear infinite}}@keyframes move{{to{{stroke-dashoffset:-396}}}}}}@media(prefers-color-scheme:light){{rect[fill="#0e1929"]{{fill:#f1f6fc}}text[fill="#f1f6ff"]{{fill:#102237}}text[fill="#acc0d7"]{{fill:#40546b}}text[fill="#54e4bc"]{{fill:#00775c}}text[fill="#85baff"]{{fill:#2157a2}}text[fill="#ffcf75"]{{fill:#8c5500}}circle[fill="#121f32"]{{fill:#ffffff;stroke:#d5e1ec}}rect[fill="#253850"]{{fill:#d5e1ec}}}} </style>
 {box(0,0,width,height,'#0e1929',15)}{body}</svg>'''
     (ROOT/'assets'/f'{name}.svg').write_text(svg+'\n',encoding='utf8')
 
@@ -48,6 +48,25 @@ def draw(days,repos):
     day=date.fromisoformat(days[-1][0])
     stamp=day.strftime('%d %b %Y')
     info=summarize(repos)
+    # A continuous serpentine route visits all 84 days, oldest first.
+    b=t(22,30,'$ git activity',17,mint,700)+t(827,30,'Last 12 weeks',13,gray,500,'end')
+    points=[]
+    for i,v in enumerate(vals[-84:]):
+        col,row=divmod(i,7)
+        x=27+col*21
+        y=57+(6-row if col%2 else row)*17
+        points.append(f'{x},{y}')
+        color=['#243850','#285b72','#278d88','#54e4bc','#ffcf75'][sum(v>=k for k in (1,5,15,40))]
+        b+=box(x-7,y-7,14,14,color,3)
+    b+=f'<polyline points="{" ".join(points)}" fill="none" pathLength="840" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" class="snake"/>'
+    b+=t(301,69,'Last 28 days',14,gray)+t(301,109,f'{sum(vals[-28:]):,}',32,white,700)+t(301,145,f'Previous 28 days   {sum(vals[-56:-28]):,}',13,blue)
+    groups=[sum(v for i,v in enumerate(vals) if (day-timedelta(days=364-i)).weekday()==j) for j in range(7)]
+    b+=t(546,57,'Contributions by weekday · 365 days',13,gray)
+    for i,v in enumerate(groups):
+        x=548+40*i
+        h=round(52*v/max(1,max(groups)))
+        b+=box(x,135-h,27,h,blue if v!=max(groups) else mint)+t(x+13,156,['Mo','Tu','We','Th','Fr','Sa','Su'][i],11,gray,500,'middle')+t(x+13,128-h,v,11,white,500,'middle')
+    save('rhythm',850,181,'Activity trail, rolling 28-day totals and weekday distribution',b)
     b=t(22,30,'GitHub activity',18)+t(398,29,stamp,12,gray,500,'end')
     for i,(v,label) in enumerate([(f'{sum(vals):,}','Contributions'),(sum(bool(x) for x in vals),'Active days'),(max(vals),'Peak day')]):
         x=22+136*i

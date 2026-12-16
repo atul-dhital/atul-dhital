@@ -2,8 +2,11 @@ name: Refresh public profile metrics
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/**', '.github/workflows/update-metrics.yml']
   schedule:
-    - cron: '17 6 * * 1'
+    - cron: '17 0,12 * * *'
 
 permissions:
   contents: write
@@ -22,12 +25,12 @@ jobs:
       - name: Test generator
         run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Refresh public snapshot
-        run: python3 scripts/update_metrics.py
+        run: python3 scripts/dashboard.py
       - name: Commit generated metrics only
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/public-metrics.svg
+          git add assets/*.svg
           if ! git diff --cached --quiet; then
             git commit -m 'chore: refresh public profile metrics'
             git push

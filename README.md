@@ -16,7 +16,7 @@ A cashier in Patan saves an order, loses the connection and tries again. **Six c
 | Project | What I worked on |
 | --- | --- |
 | [Apply KEC](https://www.atuld.com.np/case-studies/apply-kec) · Admissions | Built interfaces for applicants to rank up to three programs and check their status without reapplying. |
-| [Kia Nepal](https://www.atuld.com.np/case-studies/kia-nepal) · Automotive | Worked on responsive vehicle pages and image delivery for the online showroom. |
+| [TLM Nepal](https://www.atuld.com.np/case-studies/tlm-nepal) · Nonprofit | Worked on accessible, readable page layouts for The Leprosy Mission Nepal. |
 | [Merchant Portal](https://github.com/atul-dhital/merchant-portal#architecture) · Angular | Modeled onboarding for sales, admins and reviewers with a mock API and role-based access. |
 | [NexCart](https://github.com/atul-dhital/NexCart-A-Scalable-Microservices-Based-E-Commerce-Platform#checkout-and-recovery) · Node.js | Built a six-service checkout demo with inventory reservations and simulated payments. |
 | [Database Backup Utility](https://github.com/atul-dhital/database-backup-utility#try-a-sqlite-restore-in-one-command) · Python | Created a one-command recovery demo that checks restored orders and SQLite integrity. |
